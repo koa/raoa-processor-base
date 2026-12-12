@@ -1,13 +1,13 @@
 FROM ubuntu:24.04 as dcraw-build
 
-RUN apt-get update && apt-get -y upgrade && apt install -y gcc wget libjpeg-turbo8-dev libva-drm2 libva2 i965-va-driver
+RUN apt-get update && apt-get -y upgrade && apt install -y gcc wget libjpeg-turbo8-dev libva-drm2
 
 RUN mkdir -p /opt/dcraw/src; \
     wget http://www.dechifro.org/dcraw/dcraw.c -O /opt/dcraw/src/dcraw.c; \
     mkdir -p /opt/dcraw/bin
 RUN gcc -o /opt/dcraw/bin/dcraw -static -O4 -D NO_JASPER -D NO_LCMS /opt/dcraw/src/dcraw.c -lm -ljpeg
 
-FROM docker.io/jrottenberg/ffmpeg:7.1.1-vaapi2404 as ffmpeg-source
+FROM docker.io/jrottenberg/ffmpeg:9.0.3-vaapi2404 as ffmpeg-source
 
 FROM ubuntu:24.04 as target
 
