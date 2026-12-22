@@ -1,4 +1,4 @@
-FROM ubuntu:24.04 as dcraw-build
+FROM ubuntu:24.04 AS dcraw-build
 
 RUN apt-get update && apt-get -y upgrade && apt install -y gcc wget libjpeg-turbo8-dev libva-drm2
 
@@ -7,9 +7,9 @@ RUN mkdir -p /opt/dcraw/src; \
     mkdir -p /opt/dcraw/bin
 RUN gcc -o /opt/dcraw/bin/dcraw -static -O4 -D NO_JASPER -D NO_LCMS /opt/dcraw/src/dcraw.c -lm -ljpeg
 
-FROM docker.io/jrottenberg/ffmpeg:9.1.0-vaapi2404 as ffmpeg-source
+FROM docker.io/jrottenberg/ffmpeg:9.1.0-vaapi2404 AS ffmpeg-source
 
-FROM ubuntu:24.04 as target
+FROM ubuntu:24.04 AS target
 
 RUN apt-get update && apt-get -y upgrade && apt install -y openjdk-25-jre-headless locales libimage-exiftool-perl libgl1-mesa-dri mesa-va-drivers libva-drm2 vainfo && apt-get clean
 
@@ -24,6 +24,6 @@ RUN echo "LC_ALL=en_US.UTF-8" >> /etc/environment
 RUN echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen
 RUN echo "LANG=en_US.UTF-8" > /etc/locale.conf
 RUN locale-gen en_US.UTF-8
-ENV LANG en_US.UTF-8
-ENV LANGUAGE en_US:en
-ENV LC_ALL en_US.UTF-8
+ENV LANG=en_US.UTF-8
+ENV LANGUAGE=en_US:en
+ENV LC_ALL=en_US.UTF-8
