@@ -2,9 +2,10 @@ FROM ubuntu:24.04 AS dcraw-build
 
 RUN apt-get update && apt-get -y upgrade && apt install -y gcc wget libjpeg-turbo8-dev libva-drm2
 
-RUN mkdir -p /opt/dcraw/src; \
-    wget http://www.dechifro.org/dcraw/dcraw.c -O /opt/dcraw/src/dcraw.c; \
-    mkdir -p /opt/dcraw/bin
+# dcraw 9.28 is the last version; the site answers only over plain http, so the file is checked against its hash
+RUN mkdir -p /opt/dcraw/src /opt/dcraw/bin && \
+    wget http://www.dechifro.org/dcraw/dcraw.c -O /opt/dcraw/src/dcraw.c && \
+    echo "d18d9e43a096eea04eee2148e53068f8fa45ce95395d97128b1aa37b477eab43  /opt/dcraw/src/dcraw.c" | sha256sum -c -
 RUN gcc -o /opt/dcraw/bin/dcraw -static -O4 -D NO_JASPER -D NO_LCMS /opt/dcraw/src/dcraw.c -lm -ljpeg
 
 FROM docker.io/jrottenberg/ffmpeg:9.1.0-vaapi2404 AS ffmpeg-source
